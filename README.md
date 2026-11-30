@@ -126,15 +126,15 @@ Together with the `blacklist` or `whitelist` options, you can use whatever custo
 
 So the file should be located at: `./credentials.json`
 
-3. Install Python 3.11.x and uv
+3. Install Python 3.12.x and uv
 
-- Python 3.11.x
+- Python 3.12.x
 - uv (latest)
 
 4. Install dependencies
 
 ```
-uv python install 3.11
+uv python install 3.12
 uv sync
 ```
 

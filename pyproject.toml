@@ -5,7 +5,7 @@ description = "Bulk process events in a Google Calendar - clean out duplicate UR
 authors = [{ name = "Sean Ryan", email = "mr.sean.ryan@gmail.com" }]
 license = "MIT"
 readme = "README.md"
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
 	"babel~=2.8.0",
 	"cachetools~=4.1.1",
@@ -25,13 +25,13 @@ dependencies = [
 	"pyasn1-modules~=0.2.8",
 	"python-dateutil~=2.8.1",
 	"pytz~=2020.1",
-	"requests~=2.24.0",
+	"requests>=2.32,<3",
 	"requests-oauthlib~=1.3.0",
 	"rsa~=4.6",
 	"setuptools>=68,<81",
 	"six~=1.15.0",
 	"uritemplate>=4.1,<5",
-	"urllib3~=1.25.10",
+	"urllib3>=2,<3",
 ]
 
 [dependency-groups]
