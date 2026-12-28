@@ -6,10 +6,20 @@ and so on edit, the URLs get 'doubled out' with braces.
 
 Subsequent edits between the browser and mobile Calendar cause further duplication.
 """
+import re
+
 NEW_LINE = "\n"
+_DUPLICATE_URL = re.compile(r"(?<![^\s(])(?P<url>https?://\S+)(?:[ \t\u00a0]+\((?P=url)\))+")
 
 
 def fix_line(line):
+    # Each edit can duplicate a whole previous pair: URL (URL) (URL (URL)).
+    # Collapse the inner pairs first, preserving surrounding text and whitespace.
+    while True:
+        line, count = _DUPLICATE_URL.subn(r"\g<url>", line)
+        if not count:
+            break
+
     parts = line.split(" ")
 
     line_fixed = ""
