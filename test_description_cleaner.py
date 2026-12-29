@@ -19,6 +19,26 @@ class TestDescriptionCleaner(unittest.TestCase):
             "  Some plain text with whitespace  ")
         self.assertEqual("  Some plain text with whitespace  ", actual)
 
+    def test_nested_duplicate_urls(self):
+        url = "https://example.org/items/123?size=4&color=blue"
+        text = f"See this:\r\n{url} ({url}) ({url} ({url}))\u00a0\u00a0\r\nDone"
+        expected = f"See this:\r\n{url}\u00a0\u00a0\r\nDone"
+        self.assertEqual(expected, description_cleaner.clean_description(text))
+
+    def test_more_than_two_edits(self):
+        url = "http://example.org/page_(one)"
+        repeated = url
+        for _ in range(3):
+            repeated = f"{repeated} ({repeated})"
+        text = f"  {repeated}? See also {url} ({url})."
+        cleaned = description_cleaner.clean_description(text)
+        self.assertEqual(f"  {url}? See also {url}.", cleaned)
+        self.assertEqual(cleaned, description_cleaner.clean_description(cleaned))
+
+    def test_distinct_urls_in_parentheses(self):
+        text = "https://example.org/a (https://example.org/another)"
+        self.assertEqual(text, description_cleaner.clean_description(text))
+
     def test_repeated_text_1(self):
         actual = description_cleaner.clean_description(
             "https://www.amazon.co.uk/Inferno-Dante/dp/0385496982/ref=sr_1_7?s=books&ie=UTF8&qid=1513654376&sr=1-7&keywords=dante+inferno (https://www.amazon.co.uk/Inferno-Dante/dp/0385496982/ref=sr_1_7?s=books&ie=UTF8&qid=1513654376&sr=1-7&keywords=dante+inferno)")
